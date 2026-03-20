@@ -1,5 +1,4 @@
-let countToDate = new Date();
-countToDate.setDate(countToDate.getDate() + 14); // Define date here
+let countToDate = new Date("2026-06-30T23:59:59");
 let previousTimeBetweenDates;
 
 setInterval(() => {
