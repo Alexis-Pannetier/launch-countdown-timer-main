@@ -1,4 +1,5 @@
-let countToDate = new Date().setDate(new Date().getDate() + 14); // Define date here
+let countToDate = new Date();
+countToDate.setDate(countToDate.getDate() + 14); // Define date here
 let previousTimeBetweenDates;
 
 setInterval(() => {
@@ -13,19 +14,21 @@ function flipAllCards(time) {
   const seconds = time % 60;
   const minutes = Math.floor(time / 60) % 60;
   const hours = Math.floor(time / 3600) % 24;
-  const days = Math.floor(time / 3600 / 24);
-
-  flip(document.querySelector("[data-days]"), days);
+  let days = Math.floor(time / (3600 * 24));
+  // Calculer dynamiquement le nombre de chiffres à afficher (minimum 2)
+  let padLength = Math.max(2, String(days).length);
+  flip(document.querySelector("[data-days]"), days, padLength);
   flip(document.querySelector("[data-hours]"), hours);
   flip(document.querySelector("[data-minutes]"), minutes);
   flip(document.querySelector("[data-seconds]"), seconds);
 }
 
-function flip(flipCard, newNumber) {
+function flip(flipCard, newNumber, padLength = 2) {
   const topHalf = flipCard.querySelector(".top");
   const startNumber = topHalf.textContent;
-  if (newNumber == startNumber) return;
-  const showNewNumber = ("0" + newNumber).slice(-2); // Add 0 before each number
+  // Ajoute des zéros devant selon padLength
+  const showNewNumber = String(newNumber).padStart(padLength, "0");
+  if (showNewNumber == startNumber) return;
 
   const bottomHalf = flipCard.querySelector(".bottom");
   const topFlip = document.createElement("div");
