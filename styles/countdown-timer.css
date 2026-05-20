@@ -30,10 +30,6 @@
   border-top-left-radius: 0.5rem;
 }
 
-.top {
-  opacity: 0.8;
-}
-
 .bottom,
 .flip-card .bottom-flip {
   background-color: var(--dark-desatured-blue);
