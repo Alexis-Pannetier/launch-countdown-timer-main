@@ -1,4 +1,4 @@
-let countToDate = new Date("2026-06-30T23:59:59");
+let countToDate = new Date(import.meta.env.VITE_COUNTDOWN_DATE || "2027-01-01T00:00:00");
 let previousTimeBetweenDates;
 
 setInterval(() => {
