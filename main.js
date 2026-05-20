@@ -1,9 +1,19 @@
-let countToDate = new Date(import.meta.env.VITE_COUNTDOWN_DATE || "2027-01-01T00:00:00");
+const rawCountdownDate =
+  import.meta.env?.VITE_COUNTDOWN_DATE ||
+  window.COUNTDOWN_DATE ||
+  "2027-01-01T00:00:00";
+const parsedCountdownDate = new Date(rawCountdownDate);
+const countToDate = Number.isNaN(parsedCountdownDate.getTime())
+  ? new Date("2027-01-01T00:00:00")
+  : parsedCountdownDate;
 let previousTimeBetweenDates;
 
 setInterval(() => {
   const currentDate = new Date();
-  const timeBetweenDates = Math.ceil((countToDate - currentDate) / 1000);
+  const timeBetweenDates = Math.max(
+    0,
+    Math.ceil((countToDate - currentDate) / 1000),
+  );
   flipAllCards(timeBetweenDates);
 
   previousTimeBetweenDates = timeBetweenDates;
